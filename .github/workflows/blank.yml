@@ -5,12 +5,14 @@ on:
 
 jobs:
   build-ios:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Download Godot 4.1.4 iOS Export Template
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          curl -L -o templates.tpz "https://github.com"
-          unzip -q templates.tpz
+          gh release download 4.1.4-stable -R godotengine/godot -p "Godot_v4.1.4-stable_export_templates.tpz"
+          unzip -q Godot_v4.1.4-stable_export_templates.tpz
           unzip -q templates/ios.zip
 
       - name: Build Unsigned App via Xcode
