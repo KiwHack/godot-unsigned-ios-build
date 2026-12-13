@@ -9,7 +9,7 @@ jobs:
     steps:
       - name: Download Godot 4.1.4 iOS Export Template
         run: |
-          curl -L -o templates.tpz https://github.com
+          curl -L -o templates.tpz "https://github.com"
           unzip -q templates.tpz
           unzip -q templates/ios.zip
 
